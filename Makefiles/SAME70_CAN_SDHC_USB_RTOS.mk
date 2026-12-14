@@ -10,7 +10,6 @@ SAME70_SRC_DIR := src
 # Find all source files (Eclipse excludes similar paths as SAM4E but with SAME70 included, SAM4E excluded)
 SAME70_EXCLUDE_DIRS := \
 	$(SAME70_SRC_DIR)/RP2040 \
-	$(SAME70_SRC_DIR)/SAM4S_4E_E70/SAM4S \
 	$(SAME70_SRC_DIR)/SAM4S_4E_E70/SAM4E \
 	$(SAME70_SRC_DIR)/SAME5x_C21 \
 	$(SAME70_SRC_DIR)/STM32 \

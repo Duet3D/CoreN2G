@@ -46,7 +46,7 @@ set(_consumer_includes)
 set(_c_options -Werror=return-type -Werror=implicit)
 if(DUET_MCU STREQUAL "SAME70")
     set(_excludes
-        RP2040 SAM4S_4E_E70/SAM4S SAM4S_4E_E70/SAM4E SAME5x_C21 STM32 STMCubeMX atmel arm)
+        RP2040 SAM4S_4E_E70/SAM4E SAME5x_C21 STM32 STMCubeMX atmel arm)
     set(_c_excludes
         SAM4S_4E_E70/asf/common/services/clock/sam4s
         SAM4S_4E_E70/asf/common/services/clock/sam4e

@@ -72,6 +72,7 @@ CONFIGS := \
 	SAME5x_SDHC_USB \
 	SAME5x_SDHC_USB_RTOS \
 	SAME70_CAN \
+	SAME70_CAN_RTOS \
 	SAME70_CAN_SDHC_USB_RTOS \
 	SAME70_SDHC \
 	SAME70_SDHC_USB \
@@ -126,6 +127,7 @@ all: $(filter-out RP2040_CAN_RTOS RP2040_RTOS STM32H7_CAN STM32H7_CAN_RTOS,$(CON
 -include Makefiles/SAME5x_SDHC_USB.mk
 -include Makefiles/SAME5x_SDHC_USB_RTOS.mk
 -include Makefiles/SAME70_CAN.mk
+-include Makefiles/SAME70_CAN_RTOS.mk
 -include Makefiles/SAME70_CAN_SDHC_USB_RTOS.mk
 -include Makefiles/SAME70_SDHC.mk
 -include Makefiles/SAME70_SDHC_USB.mk
