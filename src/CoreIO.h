@@ -1,5 +1,5 @@
 /**
- * @file CoreIO.h
+ * @file Core.h
  * @brief Header file declaring types, functions etc. usable from both C and C++
  *
  * This file contains basic CPU and I/O pin support for the SAME5x (also works with SAMD5x) and SAMC21
@@ -43,8 +43,6 @@ constexpr unsigned int NumTotalPins = (3 * PinsPerPort) + 22;	// SAME54P20A goes
 constexpr unsigned int NumTotalPins = 2 * PinsPerPort;			// SAMC21J goes up to PB31. We don't support the SAMC21N.
 #elif SAM4E
 constexpr unsigned int NumTotalPins = (4 * PinsPerPort) + 6;	// SAM4E8E goes up to PE5
-#elif SAM4S
-constexpr unsigned int NumTotalPins = 3 * PinsPerPort;			// SAM4S8C goes up to PC31
 #elif SAME70
 constexpr unsigned int NumTotalPins = (4 * PinsPerPort) + 6;	// SAME70 goes up to PE5
 #elif STM32H5
@@ -902,8 +900,7 @@ void SetSoftwareResettingReason(ResettingReason reason) noexcept;
 
 /**
  * @brief ADC input identifiers, encoding both the ADC device and the ADC input number within the device.
- * On the SAMC21 we only support the first ADC and the SDADC. On the SAME5x, SAM4S and SAME70 we support both ADCs.
- * SAM4S only has one ADC.
+ * On the SAMC21 we only support the first ADC and the SDADC. On the SAME5x and SAME70 we support both ADCs.
  */
 enum class AdcInput : uint8_t
 {
@@ -945,11 +942,9 @@ enum class AdcInput : uint8_t
 	sdadc_0 = 0x10, sdadc_1,
 	ldc1612 = 0x20,
 # endif
-# if SAM4E || SAM4S
+# if SAM4E
 	adc0_10, adc0_11, adc0_12, adc0_13, adc0_14,
-#  if SAM4E
 	adc1_0 = 0x10, adc1_1, adc1_2, adc1_3, adc1_4, adc1_5, adc1_6, adc1_7,
-#  endif
 	dac0 = 0x20, dac1,
 # endif
 # if SAME5x

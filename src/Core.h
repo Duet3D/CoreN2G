@@ -134,10 +134,6 @@ static const unsigned int GclkNumPA23 = 7;				// clock we can output on PA23 e.g
 
 static const uint32_t SystemCoreClockFreq = 120000000;	///< The processor clock frequency after initialisation
 
-#elif SAM4S
-
-static const uint32_t SystemCoreClockFreq = 120000000;	///< The processor clock frequency after initialisation
-
 #elif SAME70
 
 static const uint32_t SystemCoreClockFreq = 300000000;	///< The processor clock frequency after initialisation

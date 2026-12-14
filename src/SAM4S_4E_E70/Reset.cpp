@@ -32,18 +32,6 @@ extern "C" {
 {
 	IrqDisable();
 
-#if SAM4S
-# define IFLASH_ADDR				IFLASH0_ADDR
-# define IFLASH_PAGE_SIZE			IFLASH0_PAGE_SIZE
-# define IFLASH_NB_OF_PAGES			(IFLASH0_SIZE / IFLASH_PAGE_SIZE)
-#endif
-
-#if SAM3XA
-# define IFLASH_ADDR				IFLASH0_ADDR
-# define IFLASH_PAGE_SIZE			IFLASH0_PAGE_SIZE
-# define IFLASH_NB_OF_PAGES			((IFLASH1_ADDR + IFLASH1_SIZE - IFLASH_ADDR) / IFLASH_PAGE_SIZE)
-#endif
-
     for(size_t i = 0; i <= IFLASH_NB_OF_PAGES; i++)
     {
     	wdt_restart(WDT);
