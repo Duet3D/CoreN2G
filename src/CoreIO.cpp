@@ -16,6 +16,7 @@
 #ifdef RTOS
 # include <FreeRTOS.h>
 # include <task.h>
+# include <RTOSIface/RTOSIface.h>
 #endif
 
 #if SAME5x
@@ -1195,6 +1196,10 @@ AnalogChannelNumber PinToSdAdcChannel(Pin p) noexcept
 // Core random number generator
 extern "C" uint32_t random32() noexcept
 {
+#ifdef RTOS
+	TaskCriticalSectionLocker lock;		// two tasks must never read the same TRNG word
+#endif
+
 #if SAME5x
 
 	// Use the true random number generator peripheral
